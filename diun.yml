@@ -1,0 +1,19 @@
+watch:
+  workers: 20
+  schedule: "0 */6 * * *"
+  firstCheckNotif: true
+
+providers:
+  docker:
+    watchByDefault: true
+
+notif:
+  ntfy:
+    endpoint: https://ntfy.sh
+    topic: A746l6J5oxJQfJFW
+    priority: 3
+    tags:
+      - whale
+    templateTitle: "{{ .Entry.Image }} released"
+    templateBody: |
+      Docker tag {{ .Entry.Image }} which you subscribed to through {{ .Entry.Provider }} provider has been released.
