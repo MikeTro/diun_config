@@ -1,0 +1,9 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+data/
+secrets/
+*.db

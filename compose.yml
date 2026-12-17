@@ -1,0 +1,40 @@
+name: diun
+
+services:
+  diun:
+    image: crazymax/diun:latest
+    container_name: diun
+    hostname: ${DIUN_HOSTNAME:?Hostname missing}
+    command: serve
+    restart: unless-stopped
+
+    volumes:
+      - diun_data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    environment:
+      TZ: Europe/Zurich
+      LOG_LEVEL: info
+      LOG_JSON: "false"
+
+      # Watch configuration
+      DIUN_WATCH_WORKERS: "10"
+      DIUN_WATCH_SCHEDULE: "0 */6 * * *"
+      DIUN_WATCH_JITTER: "30s"
+      DIUN_WATCH_FIRSTCHECKNOTIF: "false"
+      DIUN_WATCH_RUNONSTARTUP: "true"
+
+      # Docker provider
+      DIUN_PROVIDERS_DOCKER: "true"
+      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: "true"
+      DIUN_PROVIDERS_DOCKER_WATCHSTOPPED: "false"
+
+      # Ntfy notifications
+      DIUN_NOTIF_NTFY_ENDPOINT: https://ntfy.sh
+      DIUN_NOTIF_NTFY_TOPIC: ${NTFY_TOPIC:?NTFY_TOPIC missing}
+      DIUN_NOTIF_NTFY_PRIORITY: "3"
+      DIUN_NOTIF_NTFY_TAGS: whale
+      DIUN_NOTIF_NTFY_TEMPLATETITLE: "[{{ .Meta.Hostname }}] {{ .Entry.Image }}"
+
+volumes:
+  diun_data:
